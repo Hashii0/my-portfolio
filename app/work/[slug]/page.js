@@ -4,6 +4,9 @@ import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 import {notFound} from 'next/navigation';
 import {artwork, projects} from '../../projects';
 import Reveal from '../../reveal';
+import SoftwareTools from '../../software-tools';
+import ProcessBreakdown from './process-breakdown';
+import GalleryCarousel from './gallery-carousel';
 
 export function generateStaticParams() {
   return projects.map(({slug}) => ({slug}));
@@ -29,15 +32,43 @@ export default async function Project({params}) {
     <Link className="back" href="/#work"><ArrowLeft aria-hidden="true" size={16}/> All work</Link>
     <div className="project-heading">
       <div><p className="eyebrow"><span className="dot"/> {project.category}</p><h1>{project.title}<span>.</span></h1></div>
-      <div><p>{project.description}</p><p className="tools">{project.tools}</p></div>
+      <div><p>{project.description}</p><SoftwareTools tools={project.tools} className="tools-list"/></div>
     </div>
     {project.video ? (
       <video className={portraitVideo ? 'project-video' : 'project-image'} {...project.video} controls playsInline preload="none" aria-label={project.title + ' video'}/>
     ) : (
       <Image className="project-image" src={artwork(project.image)} width={1500} height={844} sizes="96vw" alt={project.title + ' portfolio artwork'} preload/>
     )}
-    {(gallery.length > 0 || project.clips?.length > 0) && <section className="process" aria-labelledby="process">
+    {(gallery.length > 0 || project.clips?.length > 0 || project.overviewSteps?.length > 0 || project.processSteps?.length > 0 || project.turnaroundSlides?.length > 0 || project.sections?.length > 0) && <section className="process" aria-labelledby="process">
       <h2 id="process">Process &amp; details</h2>
+      {project.sections?.length > 0 && (
+        <div className="project-sections">
+          <nav className="section-nav" aria-label="Jump to section">
+            {project.sections.map((section, i) => (
+              <a key={section.id} className="section-nav-link" href={'#' + section.id}>
+                <span>{String(i + 1).padStart(2, '0')}</span> {section.title}
+              </a>
+            ))}
+          </nav>
+          {project.sections.map((section, i) => (
+            <section key={section.id} id={section.id} className="project-section-item" aria-labelledby={section.id + '-heading'}>
+              <p className="eyebrow"><span className="dot"/> {String(i + 1).padStart(2, '0')}</p>
+              <h3 id={section.id + '-heading'}>{section.title}</h3>
+              <p>{section.text}</p>
+              {section.image && <Image className="project-image" src={section.image} width={1500} height={844} sizes="96vw" alt={section.title}/>}
+            </section>
+          ))}
+        </div>
+      )}
+      {project.overviewSteps?.length > 0 && (
+        <ProcessBreakdown heading="Overview of the process — Body, Face & Hair" steps={project.overviewSteps} image={project.overviewImage} title={project.title}/>
+      )}
+      {project.processSteps?.length > 0 && (
+        <ProcessBreakdown heading="Outfit, Retopology, Texturing & Rendering" steps={project.processSteps} image={project.processImage} title={project.title}/>
+      )}
+      {project.turnaroundSlides?.length > 0 && (
+        <GalleryCarousel slides={project.turnaroundSlides} title={project.title}/>
+      )}
       {project.clips?.length > 0 && <div className="process-clips">
         {project.clips.map(({label, ...media}) => (
           <video key={media.src} className="project-image" {...media} controls playsInline preload="none" aria-label={label}/>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {ArrowDownRight, ArrowUpRight} from 'lucide-react';
 import Work from './work';
 import Reveal from './reveal';
+import SoftwareTools from './software-tools';
 import HeroVideo from './hero-video';
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
         <h2 id="about-heading">Hi, I’m Hashi.</h2>
         <p>I’m a 3D generalist studying Animation &amp; VFX. I love building worlds from scratch, from the characters who live in them to the environments they move through.</p>
         <p>I work with Blender, ZBrush, Substance Painter, and Marvelous Designer across modeling, texturing, lighting, and animation.</p>
+        <SoftwareTools tools="Blender, ZBrush, Substance Painter, Marvelous Designer" className="about-tools"/>
       </Reveal>
     </section>
   </main>;
