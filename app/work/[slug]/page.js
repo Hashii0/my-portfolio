@@ -85,10 +85,17 @@ export default async function Project({params}) {
         <ProcessBreakdown heading="Overview of the process — Body, Face & Hair" steps={project.overviewSteps} image={project.overviewImage} title={project.title}/>
       )}
       {project.processSteps?.length > 0 && (
-        <ProcessBreakdown heading="Outfit, Retopology, Texturing & Rendering" steps={project.processSteps} image={project.processImage} title={project.title}/>
+        <ProcessBreakdown heading={project.processHeading} steps={project.processSteps} image={project.processImage} title={project.title}/>
       )}
       {project.turnaroundSlides?.length > 0 && (
         <GalleryCarousel slides={project.turnaroundSlides} title={project.title}/>
+      )}
+      {project.frameSet?.length > 0 && (
+        <div className="frame-set" aria-label={project.title + ' frame sequence'}>
+          {project.frameSet.map((src, i) => (
+            <Image key={src} className="frame-set-item" src={src} width={960} height={540} sizes="(max-width: 640px) 46vw, (max-width: 960px) 30vw, 15vw" alt={project.title + ' frame ' + (i + 1)}/>
+          ))}
+        </div>
       )}
       {gallery.map((page,i) => <Reveal key={page}><Image className="project-image" src={artwork(page)} width={1500} height={844} sizes="96vw" alt={project.title + ' process board ' + (i+1)}/></Reveal>)}
     </section>}

@@ -144,7 +144,9 @@ h2{font-size:clamp(2.55rem,5.25vw,5.4rem);margin:11px 0 0}
 .carousel-tab{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:40px;padding:8px 14px;font-family:Consolas,'Courier New',monospace;font-size:.8rem;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
 .carousel-tab:hover{border-color:var(--red);color:var(--ink)}
 .carousel-tab.is-active{background:var(--surface);border-color:var(--red);color:var(--ink);font-weight:700}
-.carousel-stage{position:relative}
+.carousel-stage{position:relative;display:flex;justify-content:center}
+.carousel-stage .project-image{max-height:580px;width:auto;max-width:100%;object-fit:contain}
+.carousel-clickable{cursor:pointer}
 .carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(16,28,35,.72);color:#f6ede5;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background-color .2s,border-color .2s,transform .15s}
 .carousel-arrow:hover{background:var(--accent);border-color:var(--accent);color:#172c36}
 .carousel-prev{left:14px}
@@ -156,6 +158,10 @@ h2{font-size:clamp(2.55rem,5.25vw,5.4rem);margin:11px 0 0}
 .carousel-thumb:hover,.carousel-thumb.is-active{opacity:1}
 .carousel-thumb.is-active{border-color:var(--red)}
 .carousel-thumb img{display:block;width:100%;height:auto}
+.frame-set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.frame-set-item{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:960px){.frame-set{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.frame-set{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.process-breakdown{grid-template-columns:1fr;gap:20px}}
 @media(max-width:640px){.carousel-arrow{width:36px;height:36px}.carousel-prev{left:8px}.carousel-next{right:8px}.carousel-thumb{flex-basis:86px}}
 .next-project{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:38px;padding-top:23px}

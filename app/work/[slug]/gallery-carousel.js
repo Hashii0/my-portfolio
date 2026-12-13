@@ -3,12 +3,14 @@
 import {useEffect, useState} from 'react';
 import Image from 'next/image';
 import {ChevronLeft, ChevronRight} from 'lucide-react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 
 /**
  * Interactive 3-view turnaround carousel with arrow buttons, keyboard ArrowLeft/ArrowRight navigation, and labeled tabs.
  */
 export default function GalleryCarousel({slides, title}) {
   const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
   const total = slides.length;
   const active = slides[index];
 
@@ -53,16 +55,28 @@ export default function GalleryCarousel({slides, title}) {
         ))}
       </div>
 
-      <div className="carousel-stage">
-        <Image
-          key={active.src}
-          className="project-image"
-          src={active.src}
-          width={1500}
-          height={844}
-          sizes="96vw"
-          alt={title + ' — ' + active.label}
-        />
+      <div className="carousel-stage" style={{perspective: 1200}}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.src}
+            className="carousel-card"
+            initial={reduceMotion ? false : {rotateY: 85, opacity: 0.35, scale: 0.96}}
+            animate={{rotateY: 0, opacity: 1, scale: 1}}
+            exit={reduceMotion ? undefined : {rotateY: -85, opacity: 0.35, scale: 0.96}}
+            transition={{duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1]}}
+            style={{transformStyle: 'preserve-3d'}}
+          >
+            <Image
+              className="project-image carousel-clickable"
+              src={active.src}
+              width={1500}
+              height={844}
+              sizes="(max-width: 960px) 96vw, 760px"
+              alt={title + ' — ' + active.label}
+              onClick={next}
+            />
+          </motion.div>
+        </AnimatePresence>
         <button
           type="button"
           className="carousel-arrow carousel-prev"
@@ -85,7 +99,7 @@ export default function GalleryCarousel({slides, title}) {
         <span className="carousel-count">
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} — {active.label}
         </span>
-        <span className="carousel-hint">Use ← → arrow keys or click arrows</span>
+        <span className="carousel-hint">Click image or use ← → keys to flip</span>
       </div>
     </div>
   );
