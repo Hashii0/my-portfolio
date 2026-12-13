@@ -23,6 +23,7 @@ export default async function Project({params}) {
   const next = projects[(index + 1) % projects.length];
   const portraitVideo = project.video && project.video.height > project.video.width;
   const gallery = project.gallery.filter(page => project.video || page !== project.image);
+  const closingClip = project.closingClip;
 
   return <main className={portraitVideo ? 'wrap project project-with-video' : 'wrap project'} id="top">
     <Link className="back" href="/#work"><ArrowLeft aria-hidden="true" size={16}/> All work</Link>
@@ -43,6 +44,10 @@ export default async function Project({params}) {
         ))}
       </div>}
       {gallery.map((page,i) => <Reveal key={page}><Image className="project-image" src={artwork(page)} width={1500} height={844} sizes="96vw" alt={project.title + ' process board ' + (i+1)}/></Reveal>)}
+    </section>}
+    {closingClip && <section className="process" aria-labelledby="closing-clip">
+      <h2 id="closing-clip">{closingClip.title}</h2>
+      <video className="project-image" src={closingClip.src} poster={closingClip.poster} width={closingClip.width} height={closingClip.height} controls playsInline preload="none" aria-labelledby="closing-clip"/>
     </section>}
     <Link className="next-project" href={'/work/' + next.slug}><span><span className="eyebrow">NEXT PROJECT</span><strong>{next.title}</strong></span><span className="round" aria-hidden="true"><ArrowUpRight size={18}/></span></Link>
   </main>;
