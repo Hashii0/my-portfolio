@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {ArrowUp, Mail} from 'lucide-react';
 import './style.css';
 import Reveal from './reveal';
@@ -19,7 +20,11 @@ export default function Layout({children}) {
       } catch {}
     `}</Script>
     <header className="header wrap">
-      <Link href="/" className="brand" aria-label="Hashi Anuththara home"><span className="mark">H.</span> <span>HASHI<br/>ANUTHTHARA</span></Link>
+      <Link href="/" className="brand" aria-label="Hashi Anuththara home">
+        <Image className="brand-logo brand-logo-light" src="/portfolio/logo-light.png" width={46} height={33} alt=""/>
+        <Image className="brand-logo brand-logo-dark" src="/portfolio/logo-dark.png" width={46} height={33} alt=""/>
+        <span>HASHI<br/>ANUTHTHARA</span>
+      </Link>
       <nav aria-label="Main navigation"><Link href="/#work">Work</Link><Link href="/#about">About</Link><Link className="contact-link" href="/#contact"><Mail aria-hidden="true" size={16}/> Contact</Link><ThemeToggle/></nav>
     </header>
     {children}
