@@ -21,17 +21,28 @@ export default async function Project({params}) {
   if (index < 0) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const portraitVideo = project.video && project.video.height > project.video.width;
+  const gallery = project.gallery.filter(page => project.video || page !== project.image);
 
-  return <main className="wrap project" id="top">
+  return <main className={portraitVideo ? 'wrap project project-with-video' : 'wrap project'} id="top">
     <Link className="back" href="/#work"><ArrowLeft aria-hidden="true" size={16}/> All work</Link>
     <div className="project-heading">
       <div><p className="eyebrow"><span className="dot"/> {project.category}</p><h1>{project.title}<span>.</span></h1></div>
       <div><p>{project.description}</p><p className="tools">{project.tools}</p></div>
     </div>
-    <Image className="project-image" src={artwork(project.image)} width={1500} height={844} sizes="96vw" alt={project.title + ' portfolio artwork'} preload/>
-    {project.gallery.some(page => page !== project.image) && <section className="process" aria-labelledby="process">
+    {project.video ? (
+      <video className={portraitVideo ? 'project-video' : 'project-image'} {...project.video} controls playsInline preload="none" aria-label={project.title + ' video'}/>
+    ) : (
+      <Image className="project-image" src={artwork(project.image)} width={1500} height={844} sizes="96vw" alt={project.title + ' portfolio artwork'} preload/>
+    )}
+    {(gallery.length > 0 || project.clips?.length > 0) && <section className="process" aria-labelledby="process">
       <h2 id="process">Process &amp; details</h2>
-      {project.gallery.filter(page => page !== project.image).map((page,i) => <Reveal key={page}><Image className="project-image" src={artwork(page)} width={1500} height={844} sizes="96vw" alt={project.title + ' process board ' + (i+1)}/></Reveal>)}
+      {project.clips?.length > 0 && <div className="process-clips">
+        {project.clips.map(({label, ...media}) => (
+          <video key={media.src} className="project-image" {...media} controls playsInline preload="none" aria-label={label}/>
+        ))}
+      </div>}
+      {gallery.map((page,i) => <Reveal key={page}><Image className="project-image" src={artwork(page)} width={1500} height={844} sizes="96vw" alt={project.title + ' process board ' + (i+1)}/></Reveal>)}
     </section>}
     <Link className="next-project" href={'/work/' + next.slug}><span><span className="eyebrow">NEXT PROJECT</span><strong>{next.title}</strong></span><span className="round" aria-hidden="true"><ArrowUpRight size={18}/></span></Link>
   </main>;
