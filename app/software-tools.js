@@ -1,4 +1,4 @@
-const SOFTWARE_ICONS = {
+export const SOFTWARE_ICONS = {
   Blender: {
     color: '#EA7600',
     icon: (
@@ -55,6 +55,29 @@ const SOFTWARE_ICONS = {
         <circle cx="12" cy="12" r="8.5" fill="none" stroke="#5EC2E8" strokeWidth="1.6"/>
         <ellipse cx="12" cy="12" rx="4" ry="8.5" fill="none" stroke="#5EC2E8" strokeWidth="1.3"/>
         <path stroke="#5EC2E8" strokeWidth="1.3" d="M3.5 12h17"/>
+      </svg>
+    ),
+  },
+  Unity: {
+    color: '#FFFFFF',
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="m12 2.2 6.9 4-2.6 1.5-4.3-2.5-4.3 2.5-2.6-1.5 6.9-4Zm8.2 5.4v8l-2.6-1.5V9.1l-4.3 2.5v5l-1.3.8-1.3-.8v-5L6.4 9.1v5L3.8 15.6v-8l4.3 2.5 3.9 2.2 3.9-2.2 4.3-2.5Zm-8.2 14.2-6.9-4 2.6-1.5 4.3 2.5 4.3-2.5 2.6 1.5-6.9 4Z"
+        />
+      </svg>
+    ),
+  },
+  'Unreal Engine': {
+    color: '#FFFFFF',
+    icon: (
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="1.6"/>
+        <path
+          fill="currentColor"
+          d="M8.5 7.4v6.2c0 1.4.8 2.2 2 2.2.8 0 1.4-.4 1.8-1V8.6c0-.8-.3-1.2-.8-1.2h-.3V7h3.2v7.8c0 .5.2.8.6.8.3 0 .5-.1.8-.3l.3.5c-.6.7-1.4 1.1-2.2 1.1-.8 0-1.4-.4-1.6-1.1-.6.7-1.5 1.1-2.5 1.1-2 0-3.3-1.3-3.3-3.4V8.5c0-.6-.2-.9-.7-1l-.2-.4 2.9-.7Z"
+        />
       </svg>
     ),
   },

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {ArrowDownRight, ArrowUpRight} from 'lucide-react';
 import Work from './work';
 import Reveal from './reveal';
-import SoftwareTools from './software-tools';
+import AboutPortraitOrbit from './about-portrait-orbit';
 import HeroVideo from './hero-video';
 
 export default function Home() {
@@ -23,13 +23,12 @@ export default function Home() {
     </section>
     <Work/>
     <section className="about" id="about" aria-labelledby="about-heading">
-      <Reveal className="portrait"><Image src="/portfolio/hashi-portrait.webp" fill sizes="(max-width: 760px) 95vw, 40vw" alt="Portrait of Hashi Anuththara"/></Reveal>
+      <Reveal><AboutPortraitOrbit/></Reveal>
       <Reveal delay={0.12}>
         <p className="eyebrow"><span className="dot"/> ABOUT ME</p>
         <h2 id="about-heading">Hi, I’m Hashi.</h2>
         <p>I’m a 3D generalist studying Animation &amp; VFX. I love building worlds from scratch, from the characters who live in them to the environments they move through.</p>
-        <p>I work with Blender, ZBrush, Substance Painter, and Marvelous Designer across modeling, texturing, lighting, and animation.</p>
-        <SoftwareTools tools="Blender, ZBrush, Substance Painter, Marvelous Designer" className="about-tools"/>
+        <p>I work with Blender, ZBrush, Substance Painter, Marvelous Designer, Unity, and Unreal Engine across modeling, texturing, lighting, and animation.</p>
       </Reveal>
     </section>
   </main>;

@@ -35,12 +35,17 @@ export default async function Project({params}) {
       <div><p>{project.description}</p><SoftwareTools tools={project.tools} className="tools-list"/></div>
     </div>
     {project.video ? (
-      <video className={portraitVideo ? 'project-video' : 'project-image'} {...project.video} controls playsInline preload="none" aria-label={project.title + ' video'}/>
+      <video className={portraitVideo ? 'project-video' : 'project-image'} {...project.video} controls autoPlay muted loop playsInline aria-label={project.title + ' video'}/>
     ) : (
       <Image className="project-image" src={artwork(project.image)} width={1500} height={844} sizes="96vw" alt={project.title + ' portfolio artwork'} preload/>
     )}
     {(gallery.length > 0 || project.clips?.length > 0 || project.overviewSteps?.length > 0 || project.processSteps?.length > 0 || project.turnaroundSlides?.length > 0 || project.sections?.length > 0) && <section className="process" aria-labelledby="process">
       <h2 id="process">Process &amp; details</h2>
+      {project.clips?.length > 0 && <div className="process-clips">
+        {project.clips.map(({label, ...media}) => (
+          <video key={media.src} className="project-image" {...media} controls autoPlay muted loop playsInline aria-label={label}/>
+        ))}
+      </div>}
       {project.sections?.length > 0 && (
         <div className="project-sections">
           <nav className="section-nav" aria-label="Jump to section">
@@ -55,7 +60,23 @@ export default async function Project({params}) {
               <p className="eyebrow"><span className="dot"/> {String(i + 1).padStart(2, '0')}</p>
               <h3 id={section.id + '-heading'}>{section.title}</h3>
               <p>{section.text}</p>
+              {section.link && (
+                <p><Link className="contact-link" href={section.link.href}>{section.link.label} <ArrowUpRight aria-hidden="true" size={16}/></Link></p>
+              )}
               {section.image && <Image className="project-image" src={section.image} width={1500} height={844} sizes="96vw" alt={section.title}/>}
+              {section.images?.map((src, idx) => (
+                <Image key={src} className="project-image" src={src} width={1500} height={844} sizes="96vw" alt={section.title + ' ' + (idx + 1)}/>
+              ))}
+              {section.subsections?.map(sub => (
+                <div key={sub.title} className="project-subsection">
+                  <h4>{sub.title}</h4>
+                  <p>{sub.text}</p>
+                  {sub.image && <Image className="project-image" src={sub.image} width={1500} height={844} sizes="96vw" alt={sub.title}/>}
+                </div>
+              ))}
+              {section.carouselSlides?.length > 0 && (
+                <GalleryCarousel slides={section.carouselSlides} title={section.title}/>
+              )}
             </section>
           ))}
         </div>
@@ -69,16 +90,11 @@ export default async function Project({params}) {
       {project.turnaroundSlides?.length > 0 && (
         <GalleryCarousel slides={project.turnaroundSlides} title={project.title}/>
       )}
-      {project.clips?.length > 0 && <div className="process-clips">
-        {project.clips.map(({label, ...media}) => (
-          <video key={media.src} className="project-image" {...media} controls playsInline preload="none" aria-label={label}/>
-        ))}
-      </div>}
       {gallery.map((page,i) => <Reveal key={page}><Image className="project-image" src={artwork(page)} width={1500} height={844} sizes="96vw" alt={project.title + ' process board ' + (i+1)}/></Reveal>)}
     </section>}
     {closingClip && <section className="process" aria-labelledby="closing-clip">
       <h2 id="closing-clip">{closingClip.title}</h2>
-      <video className="project-image" src={closingClip.src} poster={closingClip.poster} width={closingClip.width} height={closingClip.height} controls playsInline preload="none" aria-labelledby="closing-clip"/>
+      <video className="project-image" src={closingClip.src} poster={closingClip.poster} width={closingClip.width} height={closingClip.height} controls autoPlay muted loop playsInline aria-labelledby="closing-clip"/>
     </section>}
     <Link className="next-project" href={'/work/' + next.slug}><span><span className="eyebrow">NEXT PROJECT</span><strong>{next.title}</strong></span><span className="round" aria-hidden="true"><ArrowUpRight size={18}/></span></Link>
   </main>;

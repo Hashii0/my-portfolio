@@ -24,20 +24,38 @@ export const projects = [
     { title:'Texturing', tools:'Substance Painter', text:'Both the character and clothing were textured in Substance Painter, utilizing PBR workflows to achieve realistic materials. The contrast between the glossy gloves and boots with the fabric elements adds depth to the design.' },
     { title:'Shading & Rendering', tools:'Blender · HDRI', text:"Final shading and material adjustments were performed in Blender. HDRI lighting was used for realistic reflections and ambient lighting, highlighting the character's unique attire and accessories." },
   ] },
-  { slug:'golden-monolith', title:'Golden Monolith', category:'Environment', image:'/portfolio/golden-monolith-main.webp', video:{src:'/portfolio/golden-monolith.mp4', poster:'/portfolio/golden-monolith-main.webp', width:1920, height:1080}, gallery:[12], tools:'Blender', description:'A rocky monolith rises from dark water. I used ships to establish scale and layered fog and lighting to give the scene a sense of distance.' },
-  { slug:'lollipop', title:'Lollipop', category:'Character', image:'/portfolio/lollipop-main.webp', video:{src:'/portfolio/lollipop-movie.mp4', poster:'/portfolio/lollipop-main.webp', width:1920, height:1080}, gallery:[34,39,43,46,48,52], closingClip:{title:'Clock animation', src:'/portfolio/lollipop-clock.mp4', poster:'/portfolio/lollipop-clock.jpg', width:1920, height:1080}, tools:'Blender', description:'This is a group project — I worked on the outdoor environments (Coconut Field, Forest Area, School Wall), textured all seven characters, created the breaking pot and water spray FX, and animated the classroom clock.', sections:[
-    { id:'coconut-field', title:'Coconut Field', text:'Built from a simple ground and palm tree layout, then layered with grass, bright daylight, and final camera shots.' },
-    { id:'forest-area', title:'Forest Area', text:'Developed from a rough path layout and reference photos into a stylized forest with trees, bushes, and sunlight.' },
-    { id:'school-wall', title:'School Wall', text:'Started with a basic wall blockout and turned it into a weathered brick-and-plaster school wall with grass and final lighting.' },
-    { id:'clock-animation', title:'Clock Animation', text:'Animated the classroom clock so the gears and hands move smoothly in sync with steady, mechanical timing.', image:'/portfolio/lollipop-clock-hq.webp' },
+  { slug:'golden-monolith', title:'Golden Monolith', category:'Environment', image:'/portfolio/golden-monolith-main.webp', video:{src:'/portfolio/golden-monolith.mp4', poster:'/portfolio/golden-monolith-main.webp', width:1920, height:1080}, turnaroundSlides:[
+    { src:'/portfolio/monolith-viewport.webp', label:'Workbench — Clay' },
+    { src:'/portfolio/monolith-final.webp', label:'Final Render' },
+  ], gallery:[], tools:'Blender', description:'A rocky monolith rises from dark water. I used ships to establish scale and layered fog and lighting to give the scene a sense of distance.', sections:[
+    { id:'viewport-vs-final', title:'Viewport vs Final Render', text:'I compared the raw clay viewport with the final render to see how much the lighting, fog, and water changed the whole mood.' },
+  ] },
+  { slug:'lollipop', title:'Lollipop', category:'Character', image:'/portfolio/lollipop-main.webp', video:{src:'/portfolio/lollipop-movie.mp4', poster:'/portfolio/lollipop-main.webp', width:1920, height:1080}, gallery:[], closingClip:{title:'Clock animation', src:'/portfolio/lollipop-clock.mp4', poster:'/portfolio/lollipop-clock.jpg', width:1920, height:1080}, tools:'Blender, Substance Painter', description:'This is a group project — I worked on the outdoor environments (Coconut Field, Forest Area, School Wall), textured all seven characters, created the breaking pot and water spray FX, and animated the classroom clock.', sections:[
+    { id:'environment', title:'Environment', text:'I built and dressed the outdoor environments for the short film:', subsections:[
+      { title:'Coconut Field', text:'Started from a simple ground and palm tree layout, then added grass scattering, bright daylight, and final camera shots.', image:'/portfolio/lollipop-coconut.webp' },
+      { title:'Forest Area', text:'Developed from a rough path layout and reference photos into a stylized forest with trees, bushes, and sunlight in the final shots.', image:'/portfolio/lollipop-forest.webp' },
+      { title:'School Wall', text:'Started with a basic wall blockout and turned it into a weathered brick-and-plaster school wall with grass and final lighting.', image:'/portfolio/lollipop-wall.webp' },
+    ] },
+    { id:'textures', title:'Textures', text:'I textured all seven characters using PBR color, roughness, and normal maps, including shader R&D for normal blending.', carouselSlides:[
+      { src:'/portfolio/lollipop-char-01.webp', label:'Character 01' },
+      { src:'/portfolio/page-39.webp', label:'Character 02' },
+      { src:'/portfolio/page-43.webp', label:'Character 03' },
+      { src:'/portfolio/page-46.webp', label:'Character 04' },
+      { src:'/portfolio/page-48.webp', label:'Character 05' },
+      { src:'/portfolio/page-52.webp', label:'Character 06' },
+    ] },
+    { id:'fx-animation', title:'FX & Clock Animation', text:'I created the breaking pot rigid-body fracture and water spray effects, and animated the classroom clock so the gears and hands move smoothly in sync.', images:['/portfolio/lollipop-fx-pots.webp'], link:{ href:'/work/fx-simulation', label:'View FX & Simulation' } },
   ] },
   { slug:'forest-road', title:'Forest Road', category:'Environment', image:15, preview:'/portfolio/forest-road-preview.mp4', video:{src:'/portfolio/forest-road.mp4', poster:'/portfolio/page-15.webp', width:1920, height:1080}, gallery:[14], tools:'Blender', description:'An outdoor lighting study with soft morning mist, light filtering through the trees, and a deer on the path.' },
   { slug:'knox-cafe', title:'Knox Cafe', category:'Environment', image:18, gallery:[16,17], tools:'Blender', description:'I modeled a cafe interior around the pastry counter and espresso machine, then used warm fixtures and sunlight to shape the space.' },
   { slug:'arcane-hand', title:'Arcane Hand', category:'Art & FX', image:61, preview:'/portfolio/arcane-hand-preview.mp4', video:{src:'/portfolio/arcane-hand.mp4', poster:'/portfolio/page-61.webp', width:1080, height:1080}, gallery:[61], tools:'Blender', description:'A low-poly shading study built around a luminous orb. Blue light defines the edges of the hand, and the process board includes solid and wireframe views.' },
-  { slug:'fx-simulation', title:'FX & Simulation', category:'Art & FX', image:'/portfolio/fx-simulation-main.webp', gallery:[66,67], clips:[
+  { slug:'fx-simulation', title:'FX & Simulation', category:'Art & FX', image:'/portfolio/fx-simulation-main.webp', gallery:[], clips:[
     {src:'/portfolio/fx-simulation-1.mp4', poster:'/portfolio/fx-simulation-1.jpg', width:1920, height:1080, label:'FX simulation 1'},
     {src:'/portfolio/fx-simulation-2.mp4', poster:'/portfolio/fx-simulation-2.jpg', width:1920, height:1080, label:'FX simulation 2'},
-  ], tools:'Blender', description:'Effects studies in rigid-body collisions, liquid spray, and ground impact. I tested timing, debris, and splash behavior through successive passes.' },
+  ], tools:'Blender', description:'Effects studies in rigid-body collisions, liquid spray, and ground impact. I tested timing, debris, and splash behavior through successive passes.', sections:[
+    { id:'rigid-body', title:'Rigid Body & Liquid Spray', text:'Tested how solid objects fall and collide with a liquid splash, tweaking the speed and spray so the movement feels weighty and natural.', image:'/portfolio/fx-rigid-body.webp' },
+    { id:'ground-impact', title:'Ground Impact & Progression', text:'Created the ground impact effect from scratch and tested it step by step, building up the cracks and debris from early tests to the final shot.', image:'/portfolio/fx-ground-impact.webp' },
+  ] },
   { slug:'festive-mechanics', title:'Festive Mechanics', category:'Motion', image:69, gallery:[70], tools:'Blender, Cycles', description:'A mechanical loop with a hard-surface track and synchronized festive props. I used constraints for the timing and rendered the ornament reflections in Cycles.' },
   { slug:'rose-gold-kinetics', title:'Rose Gold Kinetics', category:'Motion', image:71, preview:'/portfolio/rose-gold-kinetics-preview.mp4', video:{src:'/portfolio/rose-gold-kinetics.mp4', poster:'/portfolio/page-71.webp', width:1920, height:1080}, gallery:[72], tools:'Blender', description:'A pastel motion study with custom metallic shaders and keyframed conveyor motion synchronized with the overhead mechanism.' },
   { slug:'perpetual-ping-pong', title:'Perpetual Ping Pong', category:'Motion', image:73, video:{src:'/portfolio/perpetual-ping-pong.mp4', poster:'/portfolio/page-73.webp', width:1920, height:1080}, gallery:[74], tools:'Blender', description:'A kinetic table tennis loop. Object constraints drive the paddle and a curve controls the ball trajectory for a seamless reset.' },
